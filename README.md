@@ -25,25 +25,27 @@ make all
 hyprctl plugin load /path/to/hyprtoplr.so # should be absoulute
 ```
 
-## Dispatchers
+## Functions
 
-All dispatchers here are called `plugin:hytop:<name>` e.g. `plugin:hytop:toggle`.
+All functions are available under `hl.plugin.hyprtoplr`, e.g. `hl.plugin.hyprtoplr.toggle()`.
 
-| Name           | Description                                                                                      | Usage                                      |
-| -------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------ |
-| **show**       | Forces top layers to be visible, regardless of workspace fullscreen state.                       | `hyprctl dispatch plugin:hytay:show`       |
-| **hide**       | Forces top layers to be hidden, regardless of workspace fullscreen state.                        | `hyprctl dispatch plugin:hytay:hide`       |
-| **toggle**     | Toggles top layers visibility, but respects fullscreen rules of the active or special workspace. | `hyprctl dispatch plugin:hytay:toggle`     |
-| **justtoggle** | Toggles top layers visibility unconditionally, ignoring workspace and fullscreen rules.          | `hyprctl dispatch plugin:hytay:justtoggle` |
-| **reset**      | Resets the state of the visibilty.                                                               | `hyprctl dispatch plugin:hytay:reset`      |
+| Name           | Description                                                                                      | Usage                                |
+| -------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| **show**       | Forces top layers to be visible, regardless of workspace fullscreen state.                       | `hl.plugin.hyprtoplr.show()`          |
+| **hide**       | Forces top layers to be hidden, regardless of workspace fullscreen state.                        | `hl.plugin.hyprtoplr.hide()`          |
+| **toggle**     | Toggles top layers visibility, but respects fullscreen rules of the active or special workspace. | `hl.plugin.hyprtoplr.toggle()`        |
+| **justtoggle** | Toggles top layers visibility unconditionally, ignoring workspace and fullscreen rules.          | `hl.plugin.hyprtoplr.justtoggle()`    |
+| **reset**      | Resets the state of the visibilty.                                                               | `hl.plugin.hyprtoplr.reset()`         |
 
 ## Usage
 
 Toggle with swaync to avoid awkward empty area on the top
 
-```
-bind = WIN, Z, plugin:hytop:toggle
-bind = WIN, Z, exec, swaync-client -t
+```lua
+hl.bind("SUPER + Z", function()
+    hl.plugin.hyprtoplr.toggle()
+    hl.exec_cmd("swaync-client -t")
+end)
 ```
 
 | Before                                                                                                                                | After                                                                                                                               |
@@ -53,7 +55,9 @@ bind = WIN, Z, exec, swaync-client -t
 
 Close swaync and hide the layer
 
-```
-bind = WIN SHIFT, Z, exec, swaync-client -cp
-bind = WIN SHIFT, Z, plugin:hytop:hide
+```lua
+hl.bind("SUPER + SHIFT + Z", function()
+    hl.exec_cmd("swaync-client -cp")
+    hl.plugin.hyprtoplr.hide()
+end)
 ```

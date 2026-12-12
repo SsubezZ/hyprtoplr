@@ -25,6 +25,7 @@ shared_module(meson.project_name(), src,
     dependency('libudev'),
     dependency('wayland-server'),
     dependency('xkbcommon'),
+    dependency('lua'),
   ],
   install: true,
 )
